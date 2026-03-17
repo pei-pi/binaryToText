@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary to Text Converter | Free Hex, Decimal, Octal Translator</title>
+    <meta name="description"
+        content="Free online tool to convert binary to text, text to binary. Also supports fast and accurate conversions between decimal, hexadecimal, and octal formats.">
+    <meta name="keywords"
+        content="binary to text, text to binary, binary converter, hex converter, decimal to binary, octal translator, online tool">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Open Graph for Social Media -->
+    <meta property="og:title" content="Binary to Text Converter">
+    <meta property="og:description"
+        content="Convert efficiently between Text, Binary, Decimal, Octal, and Hexadecimal.">
+    <meta property="og:type" content="website">
+</head>
+
+<body>
+    <header>
+        <h1>Binary to Text Converter</h1>
+        <p>A seamless, modern converter for Text, Binary, Decimal, Octal, and Hexadecimal.</p>
+    </header>
+
+    <main class="container">
+        <!-- Error Prompt -->
+        <div id="error-prompt" class="hidden" role="alert"></div>
+
+        <!-- Input Section -->
+        <section class="io-section" aria-label="Converter tool">
+            <div class="controls">
+                <label for="input-type" class="sr-only">From:</label>
+                <select id="input-type" aria-label="Input format">
+                    <option value="text">Text</option>
+                    <option selected value="binary">Binary</option>
+                    <option value="decimal">Decimal</option>
+                    <option value="octal">Octal</option>
+                    <option value="hex">Hexadecimal</option>
+                </select>
+
+                <span class="swap-icon" id="swap-btn" title="Swap formats"
+                    aria-label="Swap input and output format">⇄</span>
+
+                <label for="output-type" class="sr-only">To:</label>
+                <select id="output-type" aria-label="Output format">
+                    <option selected value="text">Text</option>
+                    <option value="binary">Binary</option>
+                    <option value="decimal">Decimal</option>
+                    <option value="octal">Octal</option>
+                    <option value="hex">Hexadecimal</option>
+                </select>
+            </div>
+
+            <div class="textareas-container">
+                <div class="textarea-wrapper">
+                    <textarea id="input-text" placeholder="Enter your data here (Max 1024 characters)..."
+                        maxlength="1024" aria-label="Input data"></textarea>
+                    <div class="char-count"><span id="char-count-current">0</span> / 1024</div>
+                </div>
+            </div>
+
+            <button id="convert-btn" class="neon-btn">Convert Now</button>
+
+            <div class="textareas-container">
+                <div class="textarea-wrapper result-wrapper">
+                    <textarea id="output-text" placeholder="Conversion result will appear here..." readonly
+                        aria-label="Output data"></textarea>
+                    <button class="copy-btn" id="copy-btn" title="Copy to clipboard">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section" aria-label="Conversion History">
+            <h2>Recent Conversions</h2>
+            <ul id="history-list">
+                <li class="empty-history">No recent conversions yet.</li>
+            </ul>
+        </section>
+
+        <!-- SEO Article Section -->
+        <section class="seo-article">
+            <h2>About the Binary to Text Converter</h2>
+            <p>Welcome to our comprehensive <strong>Binary to Text Translator</strong>. With the increasing importance
+                of digital data conversion, developers, students, and tech enthusiasts often need an efficient way to
+                handle numerical base formats. Our platform is a versatile online tool designed to seamlessly translate
+                across <strong>Binary, Decimal, Octal, Hexadecimal, and Text</strong> formats.</p>
+
+            <h3>How to Use This Tool?</h3>
+            <p>Simply select your input and output base systems from the drop-down menus, enter your input into the
+                robust text box, and hit the <strong>Convert Now</strong> button. You can easily switch between formats
+                such as Text to Binary or Decimal to Hexadecimal with a single click.</p>
+
+            <h3>Conversion Examples</h3>
+            <p>Here are some common examples of how text is represented in binary format:</p>
+            <div class="example-box">
+                <p><strong>Example 1:</strong> "<strong>Hi</strong>" in Binary is: <br><code>01001000 01101001</code>
+                </p>
+                <p><strong>Example 2:</strong> "<strong>Code</strong>" in Binary is:
+                    <br><code>01000011 01101111 01100100 01100101</code></p>
+                <p><strong>Example 3:</strong> "<strong>123</strong>" in Hexadecimal is: <br><code>31 32 33</code></p>
+            </div>
+
+            <h3>Base Conversion Reference Table</h3>
+            <p>Use our quick reference table for standard character mappings:</p>
+            <div class="table-responsive">
+                <table class="reference-table">
+                    <thead>
+                        <tr>
+                            <th>Character</th>
+                            <th>Binary (Base 2)</th>
+                            <th>Decimal (Base 10)</th>
+                            <th>Hex (Base 16)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A / a</td>
+                            <td>01000001 / 01100001</td>
+                            <td>65 / 97</td>
+                            <td>41 / 61</td>
+                        </tr>
+                        <tr>
+                            <td>B / b</td>
+                            <td>01000010 / 01100010</td>
+                            <td>66 / 98</td>
+                            <td>42 / 62</td>
+                        </tr>
+                        <tr>
+                            <td>C / c</td>
+                            <td>01000011 / 01100011</td>
+                            <td>67 / 99</td>
+                            <td>43 / 63</td>
+                        </tr>
+                        <tr>
+                            <td>D / d</td>
+                            <td>01000100 / 01100100</td>
+                            <td>68 / 100</td>
+                            <td>44 / 64</td>
+                        </tr>
+                        <tr>
+                            <td>E / e</td>
+                            <td>01000101 / 01100101</td>
+                            <td>69 / 101</td>
+                            <td>45 / 65</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Why Is This Tool Useful?</h3>
+            <p>Whether you're studying computer science, decoding network packets, or solving a puzzle, understanding
+                binary and hex codes is fundamental. Modern computing relies heavily on base systems. Our simple
+                <strong>Binary Converter</strong> is built to run entirely in your local browser—ensuring your data is
+                safe, conversions are instant, and you have access to a clean, highly optimized user interface without
+                any intrusive pop-ups.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Free Online Binary to Text Tool. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
